@@ -3,15 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#FAF9F6">
+  <meta name="theme-color" content="#07111f">
   <meta name="description" content="Xodeon SMP — serveur Minecraft Java de survie, de construction et de commerce.">
   <title>Xodeon SMP — Minecraft Survival</title>
+  <link rel="icon" href="assets/logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Serif+Display&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script type="module" src="lib/components.min.js"></script>
 </head>
 <body>
+  <div class="page-glow" aria-hidden="true"></div>
   <div class="announcement">
     <span class="status-dot"></span>
     <span>Serveur Minecraft Java</span>
@@ -21,49 +24,46 @@
 
   <header class="site-header">
     <a class="brand" href="#" aria-label="Xodeon SMP, accueil">
-      <span class="brand-mark">X</span>
+      <img class="brand-logo" src="assets/logo.jpg" alt="">
       <span class="brand-name">XODEON <small>SMP</small></span>
     </a>
     <button class="menu-toggle" id="menuToggle" aria-label="Ouvrir le menu" aria-expanded="false">☰</button>
-    <nav class="main-nav" id="mainNav">
+    <lg-navbar class="main-nav" id="mainNav" radius="22">
       <a href="#about">Le serveur</a>
       <a href="#world">Le monde</a>
       <a href="#community">Communauté</a>
       <a href="wiki.html">Wiki</a>
-    </nav>
+    </lg-navbar>
   </header>
 
   <main>
-    <section class="hero section-wrap">
+    <section class="hero section-wrap" data-lg-backdrop="img">
+      <img class="hero-backdrop" src="assets/logo.jpg" alt="">
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-line"></span> UN SERVEUR, UN MONDE À CONSTRUIRE</p>
         <h1>Une aventure<br><em>qui se construit</em><br>ensemble.</h1>
         <p class="hero-intro">Posez vos premières pierres, faites du commerce et donnez vie à une ville avec les autres joueurs. Le monde de Xodeon SMP évolue avec sa communauté.</p>
         <div class="hero-actions">
-          <button class="button button-primary" id="copyAddress">Copier l'adresse <span>↗</span></button>
-          <a class="text-link" href="https://map.xodeonlabs.be" target="_blank" rel="noreferrer">Explorer la carte <span>↗</span></a>
+          <lg-button id="copyAddress" tone="tinted">Copier l'adresse</lg-button>
+          <lg-button class="map-cta" href="https://map.xodeonlabs.be" target="_blank" tone="light">Explorer la carte</lg-button>
         </div>
         <p class="copy-feedback" id="copyFeedback" aria-live="polite"></p>
       </div>
       <div class="hero-art">
-        <div class="art-label"><span>01 — XODEON WORLD</span><span>JAVA EDITION</span></div>
-        <div class="world-frame">
-          <div class="world-overlay"></div>
-          <div class="world-caption">
-            <span class="caption-index">01 / 04</span>
-            <span>Votre prochaine<br>construction commence ici.</span>
-          </div>
-        </div>
+        <lg-panel class="hero-logo-panel" radius="28" blur="1">
+          <img class="hero-logo" src="assets/logo.jpg" alt="Logo Xodeon SMP">
+        </lg-panel>
         <div class="art-footnote">SURVIE · CONSTRUCTION · ÉCONOMIE</div>
       </div>
-      <div class="hero-index">X / 001</div>
     </section>
 
-    <section class="facts-strip" aria-label="Informations du serveur">
-      <div><span class="fact-label">ÉDITION</span><strong>Java</strong></div>
-      <div><span class="fact-label">ADRESSE</span><strong class="mono">play.xodeonlabs.be</strong></div>
-      <div><span class="fact-label">CARTE EN DIRECT</span><a href="https://map.xodeonlabs.be" target="_blank" rel="noreferrer">BlueMap ↗</a></div>
-      <div><span class="fact-label">HÉBERGEMENT</span><strong>exaroton</strong></div>
+    <section class="facts-strip section-wrap" aria-label="Informations du serveur">
+      <lg-panel class="facts-panel" tone="light" radius="24">
+        <div><span class="fact-label">ÉDITION</span><strong>Java</strong></div>
+        <div><span class="fact-label">ADRESSE</span><strong class="mono">play.xodeonlabs.be</strong></div>
+        <div><span class="fact-label">CARTE EN DIRECT</span><a href="https://map.xodeonlabs.be" target="_blank" rel="noreferrer">BlueMap ↗</a></div>
+        <div><span class="fact-label">HÉBERGEMENT</span><strong>exaroton</strong></div>
+      </lg-panel>
     </section>
 
     <section class="about section-wrap" id="about">
@@ -78,26 +78,23 @@
           <p>La ville centrale sert de point de rencontre. Vous pourrez y retrouver les constructions de la communauté, installer une boutique et faire circuler les ressources entre joueurs.</p>
         </div>
         <div class="feature-list">
-          <article class="feature-row">
+          <lg-panel class="feature-row" tone="light" radius="20">
             <span class="feature-number">01</span>
             <div><h3>Construire</h3><p>Créez une base, développez un quartier ou participez aux chantiers de la ville.</p></div>
-            <span class="feature-arrow">↗</span>
-          </article>
-          <article class="feature-row">
+          </lg-panel>
+          <lg-panel class="feature-row" tone="light" radius="20">
             <span class="feature-number">02</span>
             <div><h3>Échanger</h3><p>Vendez vos objets, trouvez les ressources qui vous manquent et faites vivre le commerce.</p></div>
-            <span class="feature-arrow">↗</span>
-          </article>
-          <article class="feature-row">
+          </lg-panel>
+          <lg-panel class="feature-row" tone="light" radius="20">
             <span class="feature-number">03</span>
             <div><h3>Explorer</h3><p>Partez découvrir le monde et retrouvez vos repères grâce à la carte interactive.</p></div>
-            <span class="feature-arrow">↗</span>
-          </article>
+          </lg-panel>
         </div>
       </div>
     </section>
 
-    <section class="map-section" id="world">
+    <section class="map-section" id="world" data-lg-backdrop>
       <div class="map-heading section-wrap">
         <div>
           <p class="eyebrow">02 / LE MONDE EN DIRECT</p>
@@ -107,38 +104,34 @@
       </div>
       <div class="map-preview">
         <iframe src="https://map.xodeonlabs.be" title="Carte BlueMap de Xodeon SMP" loading="lazy" referrerpolicy="no-referrer"></iframe>
-        <a class="map-open" href="https://map.xodeonlabs.be" target="_blank" rel="noreferrer">Ouvrir BlueMap en plein écran ↗</a>
+        <lg-button class="map-open" href="https://map.xodeonlabs.be" target="_blank" tone="light">Ouvrir BlueMap</lg-button>
       </div>
     </section>
 
-    <section class="community section-wrap" id="community">
-      <div class="community-number">03</div>
-      <div class="community-main">
+    <section class="community section-wrap" id="community" data-lg-backdrop="img">
+      <img class="community-backdrop" src="assets/logo.jpg" alt="">
+      <lg-panel class="community-panel" radius="28">
         <p class="eyebrow">REJOINDRE XODEON SMP</p>
         <h2>On se retrouve<br><em>en jeu.</em></h2>
         <p>Ajoutez l'adresse au multijoueur de Minecraft Java et connectez-vous.</p>
         <div class="join-address">
           <span class="fact-label">ADRESSE DU SERVEUR</span>
           <strong class="mono">play.xodeonlabs.be</strong>
-          <button class="copy-small" id="copyAddressBottom" aria-label="Copier l'adresse">Copier ↗</button>
+          <lg-button id="copyAddressBottom" tone="light" aria-label="Copier l'adresse">Copier</lg-button>
         </div>
         <div class="community-actions">
-          <a class="button button-primary" href="https://map.xodeonlabs.be" target="_blank" rel="noreferrer">Voir la carte <span>↗</span></a>
+          <lg-button href="https://map.xodeonlabs.be" target="_blank" tone="tinted">Voir la carte</lg-button>
         </div>
-      </div>
-      <div class="community-side">
-        <div class="side-stamp">X<br><small>SMP</small></div>
-        <p>UN MONDE<br>FAIT PAR<br>SES JOUEURS.</p>
-      </div>
+      </lg-panel>
     </section>
   </main>
 
   <footer class="site-footer">
-    <a class="brand" href="#"><span class="brand-mark">X</span><span class="brand-name">XODEON <small>SMP</small></span></a>
+    <a class="brand" href="#"><img class="brand-logo" src="assets/logo.jpg" alt=""><span class="brand-name">XODEON <small>SMP</small></span></a>
     <span>Un projet XodeonLabs</span>
     <span class="mono">© <span id="year"></span> XODEON SMP</span>
   </footer>
 
-  <script src="script.js"></script>
+  <script type="module" src="script.js"></script>
 </body>
 </html>

@@ -1,3 +1,5 @@
+import { toast } from "./lib/components.min.js";
+
 const SERVER_ADDRESS = "play.xodeonlabs.be";
 
 const copyButtons = [
@@ -10,14 +12,10 @@ async function copyServerAddress() {
   try {
     await navigator.clipboard.writeText(SERVER_ADDRESS);
     if (feedback) feedback.textContent = "Adresse copiée. À coller dans Minecraft Java.";
-    copyButtons.forEach(button => {
-      const original = button.dataset.original || button.textContent;
-      button.dataset.original = original;
-      button.textContent = "Copié ✓";
-      window.setTimeout(() => button.textContent = original, 1500);
-    });
+    toast("Adresse copiée", { icon: "check" });
   } catch {
     if (feedback) feedback.textContent = `Adresse du serveur : ${SERVER_ADDRESS}`;
+    toast(`Adresse : ${SERVER_ADDRESS}`, { icon: "info" });
   }
 }
 copyButtons.forEach(button => button.addEventListener("click", copyServerAddress));
